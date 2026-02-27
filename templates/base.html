@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Новости{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #f5f7fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --accent: #0f766e;
+            --accent-hover: #115e59;
+            --border: #e5e7eb;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 20px;
+            position: sticky;
+            top: 0;
+        }
+
+        .container {
+            width: min(960px, 92%);
+            margin: 0 auto;
+        }
+
+        .brand {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .brand a {
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        main {
+            padding: 28px 0 44px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .search button {
+            padding: 10px 16px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .search button:hover {
+            background: var(--accent-hover);
+        }
+
+        .pagination {
+            margin-top: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1 class="brand"><a href="{% url 'news:article-list' %}">Лента новостей</a></h1>
+    </div>
+</header>
+<main>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+</body>
+</html>

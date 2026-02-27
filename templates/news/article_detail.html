@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+    <article class="card">
+        <h2>{{ article.title }}</h2>
+        <p class="meta">
+            Автор: {{ article.author.get_username }} | Опубликовано: {{ article.created_at|date:"d.m.Y H:i" }}
+        </p>
+        <div>{{ article.content|linebreaks }}</div>
+        <p class="meta">Обновлено: {{ article.updated_at|date:"d.m.Y H:i" }}</p>
+    </article>
+
+    <a href="{% url 'news:article-list' %}">← Вернуться к списку новостей</a>
+{% endblock %}
